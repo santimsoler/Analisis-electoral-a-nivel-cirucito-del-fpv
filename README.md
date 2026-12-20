@@ -18,25 +18,26 @@ El análisis de las pensiones no contributivas y el voto, también por circuito,
 
 ## Corrientes: departamentos y circuitos (`src/04_provincia_departamentos_circuitos.py`)
 
-Los 25 departamentos y los 170 circuitos de la provincia. Los circuitos que no existen en todas las elecciones se agrupan con los de su mismo número (marcados con `*`); en Goya se usan las unidades definidas a mano. Los de menos de 200 electores no se informan. El perfil censal 2022 de cada circuito se arma repartiendo los radios por superficie, hasta tener las construcciones de toda la provincia. 2023 por circuito entra cuando esté la descarga de la DINE (`data/provincias/18/presidente2023_*_corrientes.csv`).
+Los 25 departamentos y los 170 circuitos de la provincia, 2007-2023. Los circuitos que no existen en todas las elecciones se agrupan con los de su mismo número (marcados con `*`); en Goya se usan las unidades definidas a mano. Los de menos de 200 electores no se informan. El perfil censal 2022 de cada circuito se arma repartiendo los radios según dónde están las construcciones (Overture: 1,7 millones en la provincia).
 
 - **Resultados:** `resultados/provincias/18/` (voto por departamento y circuito, perfil censal, correlaciones, capas GIS).
-- **Mapas:** `figuras/provincias/18/` (departamentos 2011, 2023 y cambio; circuitos 2011 y 2019).
+- **Mapas:** `figuras/provincias/18/` (departamentos 2011, 2023 y cambio; circuitos 2011 y 2023).
 
 **Voto al FdT por departamento.** En 2023, UxP sacó entre 22% (San Cosme) y 58% (San Miguel); la provincia, 37,2%. Entre 2011 y 2023 cayó en todos los departamentos: menos en Sauce y Esquina (15 puntos) y más en Berón de Astrada (51) y San Cosme (46).
 
 Correlación con el perfil censal 2022:
 
-| Variable | 25 departamentos, FdT 2023 | 95 circuitos, FdT 2019 |
-|---|---|---|
-| Sin obra social, prepaga ni plan | +0,73 | +0,80 |
-| Hogares con privación convergente | +0,65 | +0,71 |
-| Ocupados sin aportes | +0,56 | +0,72 |
-| Jóvenes de 20 a 29 con secundario completo o más | −0,59 | −0,72 |
-| Hogares con NBI | +0,49 | +0,58 |
-| Ocupados en la administración pública | −0,64 | |
+| Variable | 25 departamentos, UxP 2023 | 98 circuitos, UxP 2023 | 98 circuitos, FdT 2011 |
+|---|---|---|---|
+| Sin obra social, prepaga ni plan | +0,73 | +0,66 | +0,68 |
+| Ocupados sin aportes | +0,56 | +0,60 | +0,71 |
+| Hogares con privación convergente | +0,65 | +0,60 | +0,63 |
+| 18 a 59 con solo una pensión no contributiva (censo) | | +0,61 | +0,57 |
+| Jóvenes de 20 a 29 con secundario completo o más | −0,59 | −0,62 | −0,56 |
+| Hogares con NBI | +0,49 | +0,45 | +0,47 |
+| Ocupados en la administración pública | −0,64 | | |
 
-Los circuitos son los que tienen electores/población entre 0,4 y 1,2, donde los domicilios del padrón se corresponden con la población.
+Solo entran los circuitos con electores/población entre 0,4 y 1,2 (98 de 168), donde los domicilios del padrón corresponden a la población. En el resto, sobre todo rurales, hay mucha gente empadronada con un domicilio que no es donde vive.
 
 ## Datos
 
