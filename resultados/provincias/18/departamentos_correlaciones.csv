@@ -1,0 +1,13 @@
+,con FdT 2023,con FdT 2011,con cambio 2011-2023
+% hogares con NBI,0.49,0.55,0.1
+% ocupados sin aportes,0.56,0.67,0.09
+"% sin obra social, prepaga ni plan",0.73,0.58,0.32
+% hogares con privacion convergente (IPMH),0.65,0.72,0.14
+% hogares sin internet,0.23,0.75,-0.28
+% 18-59 con solo pension de otro tipo (censo),0.61,0.48,0.26
+% ocupados en Administracion publica,-0.64,-0.08,-0.56
+% ocupados en Agro,0.6,0.23,0.42
+% poblacion 65 anos y mas,-0.09,-0.19,0.04
+% 20-29 con secundario completo o mas,-0.59,-0.06,-0.53
+% 20-29 con secundario completo (maximo nivel),-0.33,0.23,-0.46
+% inactivos 18 a 64,0.54,0.76,0.01
