@@ -15,7 +15,7 @@ en A, validacion cruzada al azar en 10 partes (la provincia es una variable); en
 provincia entera por vez, asi el modelo no "recuerda" la provincia. Importancia: valores SHAP (cuanto mueve cada variable la prediccion de cada departamento).
 Salidas: resultados/ml_*.csv y figuras/ml_*.png
 """
-import os
+import os, sys
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -86,12 +86,14 @@ res.append(correr("B_nivel_2023_dentro_provincia", dentro(d.fdt_2023), XB, d.pro
 # C) cambio 2011-2023 dentro de provincia
 res.append(correr("C_cambio_2011_2023_dentro_provincia", dentro(d.dif_fdt), XB, d.prov))
 pd.DataFrame(res).round(3).to_csv(os.path.join(RAIZ, "resultados", "ml_desempeno.csv"), index=False)
-# Goya en el modelo B: prediccion vs observado
+# El departamento del municipio en el modelo B: prediccion vs observado
 mod = xgb.XGBRegressor(n_estimators=400, max_depth=3, learning_rate=0.03, subsample=0.8, colsample_bytree=0.8, min_child_weight=5, random_state=1)
 mod.fit(XB, dentro(d.fdt_2023))
-i = d.index[d.dpto == 18070][0]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config import M, RES
+i = d.index[d.dpto == M["dpto"]][0]
 sv = shap.TreeExplainer(mod).shap_values(XB.iloc[[i]])[0]
 g = pd.Series(sv, index=[NOMBRES[c] for c in XB.columns]).sort_values(key=np.abs, ascending=False)
-print("\nGoya (modelo B): voto observado", round(d.fdt_2023[i], 1), "| promedio de Corrientes", round(d.fdt_2023[d.prov == 18].mean(), 1))
+print(f"\n{M['nombre']} (modelo B): voto observado", round(d.fdt_2023[i], 1), "| promedio provincial", round(d.fdt_2023[d.prov == M["prov"]].mean(), 1))
 print(g.head(6).round(2).to_string())
-g.round(3).to_csv(os.path.join(RAIZ, "resultados", "ml_goya_contribuciones.csv"), header=["puntos (SHAP)"])
+g.round(3).to_csv(os.path.join(RES, "ml_contribuciones_departamento.csv"), header=["puntos (SHAP)"])

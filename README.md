@@ -1,30 +1,47 @@
-# Goya: voto, pensiones no contributivas y perfil social por circuito electoral
+# Voto al FdT por circuito electoral, municipio, provincia y país
 
 Lic. Santiago Martínez Soler
 
-Cruza el voto presidencial con los censos 2010 y 2022 en el departamento Goya (Corrientes), por circuito electoral, y usa aprendizaje automático sobre los 503 departamentos del país para ver de qué depende el voto al FdT. FdT: Frente para la Victoria (2007-2015), Frente de Todos (2019) y Unión por la Patria (2023).
+Voto presidencial al FdT entre 2007 y 2023 en cuatro niveles: país, provincias, departamentos y circuitos electorales de cada municipio. FdT: Frente para la Victoria (2007-2015), Frente de Todos (2019) y Unión por la Patria (2023). El voto de cada circuito se cruza con el perfil censal 2022 de su territorio. Un modelo de aprendizaje automático sobre los departamentos del país muestra de qué depende el voto. Empieza por **Goya (Corrientes)** y sigue con el resto de Corrientes.
+
+El análisis de las pensiones no contributivas y el voto, también por circuito, está en el repositorio [PNC-efectos-sobre-empleo-y-electorales](https://github.com/santimsoler/PNC-efectos-sobre-empleo-y-electorales).
 
 ## Contenido
 
 | Script | Qué hace |
 |---|---|
-| `src/01_circuitos_pnc_voto.py` | Pensiones no contributivas (censos 2010 y 2022) y voto al FdT 2007-2023 por circuito |
+| `src/01_voto_fdt_niveles.py` | Voto al FdT 2007-2023 en el país, cada provincia, el departamento y los circuitos del municipio |
 | `src/02_perfil_circuitos_voto_2023.py` | Perfil censal 2022 de cada circuito y voto 2023 (generales y balotaje), con mapa |
-| `src/03_ml_voto_fdt_departamentos.py` | Aprendizaje automático (XGBoost y valores SHAP) del voto al FdT por departamento |
+| `src/03_ml_voto_fdt_departamentos.py` | Aprendizaje automático (XGBoost y valores SHAP) del voto al FdT en los departamentos del país |
+| `src/config.py` | Datos de cada municipio; se elige con la variable de entorno `MUNICIPIO` (por defecto `goya`) |
+| `colab/` | Celdas de Colab para bajar resultados por mesa y la ubicación de escuelas y mesas |
 
-**Datos.** Los insumos chicos están en `data/`. Los microdatos de los censos (`data/censo_raw/ARG2010.zip` y `ARG2022.zip`, de [pachadotdev/redatam-microdata](https://github.com/pachadotdev/redatam-microdata), release 2.0.2) y los escrutinios 2007-2019 por mesa (`data/elecciones/arg_presi_gral{anio}.csv`, de [PoliticaArgentina/data_warehouse](https://github.com/PoliticaArgentina/data_warehouse)) se bajan aparte. `data/base_departamentos.dta` es la base del repositorio [PNC-efectos-sobre-empleo-y-electorales](https://github.com/santimsoler/PNC-efectos-sobre-empleo-y-electorales).
+## Datos
 
-## Método
-
+- **Votos por departamento:** `data/votos_presidente_dpto_2007_2023.csv`, del repositorio de PNC (escrutinios provisorios por mesa agregados por departamento).
+- **Votos por mesa 2007-2019:** [PoliticaArgentina/data_warehouse](https://github.com/PoliticaArgentina/data_warehouse) (`data/elecciones/arg_presi_gral{anio}.csv`, no incluidos por tamaño). **2023:** DINE, en `data/<municipio>/`.
 - **Circuitos:** límites 2025 de [tartagalensis/circuitos_electorales_AR](https://github.com/tartagalensis/circuitos_electorales_AR) (mapa electoral de la DINE).
-- **Del radio al circuito:** cada radio censal se reparte entre las construcciones detectadas por satélite (Overture Maps, de 20 a 600 m²) y cada construcción cae en un circuito.
-- **Control:** los electores son entre el 66% y el 80% de la población en los circuitos de la ciudad. En los rurales el ajuste es peor: 13A da 3,2 y 13 y 15 dan 0,5.
-- **Por qué circuito y no escuela:** dentro de un circuito las mesas se reparten por orden alfabético del padrón, no por domicilio. Todas las escuelas de un circuito votan casi igual.
-- **PNC:** personas de 18 a 59 años que cobran solo una pensión no contributiva, sin madres de 7 hijos ni quienes tienen empleo registrado, igual que en el repositorio de PNC. El censo las subdeclara; sirve para comparar zonas, no para contar beneficiarios.
+- **Perfil censal:** conteos del censo 2022 por radio, del repositorio [An-lisis-Censo-2010-2022](https://github.com/santimsoler/An-lisis-Censo-2010-2022).
+- **Del radio al circuito:** cada radio se reparte entre las construcciones detectadas por satélite (Overture Maps, de 20 a 600 m²) y cada construcción cae en un circuito.
+- **Base departamental para el modelo:** `data/base_departamentos.dta`, del repositorio de PNC.
 
-## Resultados
+**Por qué circuito y no escuela:** dentro de un circuito las mesas se reparten por orden alfabético del padrón, no por domicilio. Todas las escuelas de un circuito votan casi igual.
 
-**1. Perfil social y voto 2023 (balotaje, 9 circuitos).** El voto a Unión por la Patria va de 37,5% en el circuito 12 (centro) a 80,6% en el 13 (rural). Correlación con:
+## Resultados: Goya
+
+**Voto al FdT (% de votos positivos)**
+
+| | 2007 | 2011 | 2015 | 2019 | 2023 |
+|---|---|---|---|---|---|
+| País | 44,9 | 54,0 | 36,9 | 48,3 | 36,7 |
+| Corrientes | 53,7 | 67,9 | 50,2 | 51,2 | 37,2 |
+| Departamento Goya | 61,4 | 72,3 | 60,3 | 59,7 | 47,4 |
+| Circuito 12 (centro) | 48,4 | 56,4 | 43,2 | 40,1 | 28,1 |
+| Circuitos 12A y 12C | 59,5 | 70,9 | 56,0 | 55,0 | 43,5 |
+| Circuito 12B | 69,7 | 82,2 | 70,4 | 70,0 | 56,4 |
+| Circuitos rurales (13 a 16) | 59-73 | 76-84 | 68-80 | 64-77 | 46-64 |
+
+**Perfil social y voto 2023 (balotaje, 9 circuitos).** El voto a Unión por la Patria va de 37,5% en el circuito 12 a 80,6% en el 13. Sus correlaciones con el perfil de cada circuito:
 
 | Variable | Correlación |
 |---|---|
@@ -36,26 +53,24 @@ Cruza el voto presidencial con los censos 2010 y 2022 en el departamento Goya (C
 | Sin cobertura de salud | +0,68 |
 | Inactivos de 18 a 64 | +0,67 |
 
-**2. Pensiones no contributivas y voto (7 unidades comparables entre 2011 y 2023).**
-- Por nivel, donde hay más PNC se vota más al FdT (correlación 0,94), pero es la misma geografía de pobreza y ruralidad.
-- Por cambio, el FdT cayó en todos los circuitos entre 2011 y 2023, y cayó menos donde más crecieron las PNC (correlación 0,60). Lo explican dos circuitos rurales y no aparece entre 2019 y 2023.
-- Con siete unidades no se separa de lo rural.
+Control de la asignación: en los circuitos de la ciudad, los electores son entre el 66% y el 80% de la población. En los rurales el ajuste es peor.
 
-**3. De qué depende el voto al FdT (503 departamentos).** R² fuera de muestra:
+## Resultados: de qué depende el voto al FdT (503 departamentos)
 
-| Modelo | Boosting | Lineal |
+| Modelo | R² fuera de muestra, boosting | Lineal |
 |---|---|---|
 | A. Nivel 2023, con la provincia | 0,80 | 0,80 |
 | B. Nivel 2023 dentro de cada provincia | 0,28 | 0,37 |
 | C. Cambio 2011-2023 dentro de cada provincia | −0,19 | −0,11 |
 
-- **Lo que más pesa es la provincia.** Entre las variables sociales, el voto es mayor donde hay más PNC, más NBI y más empleo público, y donde hay menos secundario completo y menos empleo registrado.
-- **Dentro de cada provincia, el NBI pesa el doble que las PNC.** Le siguen el empleo registrado (en contra), el empleo público y la educación (en contra). El modelo lineal predice mejor que el boosting: no hay no linealidades que agreguen información.
-- **El cambio entre 2011 y 2023 no se puede predecir** con estas variables (R² negativo fuera de muestra). La caída del FdT fue general y no siguió el perfil social de cada departamento.
-- **Goya** vota 5,6 puntos más al FdT que el promedio de Corrientes. En el modelo B, lo que más empuja hacia arriba son las PNC (+2,2 puntos); su NBI, más bajo que el de los departamentos vecinos, empuja hacia abajo (−1,5).
+- **La provincia es lo que más pesa.**
+- **Dentro de cada provincia, el NBI pesa el doble que las pensiones no contributivas.** Le siguen el empleo registrado (en contra), el empleo público y la educación (en contra).
+- **El modelo lineal predice mejor que el boosting:** no hay no linealidades que agreguen información.
+- **El cambio 2011-2023 no se puede predecir** con estas variables: la caída fue general y no siguió el perfil social de cada departamento.
+- **Goya** vota 5,6 puntos más al FdT que el promedio de Corrientes. Lo empujan hacia arriba las PNC (+2,2 puntos) y hacia abajo un NBI más bajo que el de sus vecinos (−1,5).
 
 Son asociaciones, no efectos causales.
 
-![Circuitos](figuras/goya_mapa_circuitos_voto_2023.png)
-![PNC y voto](figuras/goya_circuitos_pnc_voto.png)
+![Niveles](figuras/goya/voto_fdt_niveles.png)
+![Circuitos](figuras/goya/mapa_circuitos_voto_2023.png)
 ![Modelo B](figuras/ml_B_nivel_2023_dentro_provincia.png)

@@ -1,20 +1,24 @@
 # -*- coding: utf-8 -*-
-"""Goya: perfil censal 2022 de cada circuito electoral (limites reales 2025) y voto presidencial 2023.
+"""Municipio (por defecto Goya): perfil censal 2022 de cada circuito electoral (limites reales 2025) y voto presidencial 2023.
 
 Dentro de un circuito las mesas se reparten por orden alfabetico del padron, no por domicilio: la unidad
 geografica valida para cruzar voto y censo es el circuito, no la escuela.
-Insumos: data/goya/circuitos_goya_2025.geojson, radios2022_goya.geojson, construcciones_goya.csv,
+Insumos: data/<municipio>/circuitos_goya_2025.geojson, radios2022_goya.geojson, construcciones_goya.csv,
 censo2022_radios_goya.csv (conteos por radio del censo 2022) y presidente_2023_goya_mesas.csv; balotaje opcional
-en data/goya/balotaje_2023_goya_mesas.csv.
-Salidas: resultados/goya_circuitos_perfil_voto_2023.csv, figuras/goya_mapa_circuitos_voto_2023.png
+en data/<municipio>/balotaje_2023_goya_mesas.csv.
+Uso: MUNICIPIO=goya python src/02_perfil_circuitos_voto_2023.py
+Salidas: resultados/<municipio>/circuitos_perfil_voto_2023.csv, figuras/<municipio>/mapa_circuitos_voto_2023.png
 """
 import os
 import numpy as np, pandas as pd, geopandas as gpd
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as pe
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from config import M, DATA, RES, FIG
 
-RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = os.path.join(RAIZ, "data", "goya")
+G = DATA
 norm = lambda c: str(c).strip().zfill(5)
 circ = gpd.read_file(os.path.join(G, "circuitos_goya_2025.geojson")).to_crs(22185); circ["circuito"] = circ.circuito.map(norm)
 rad = gpd.read_file(os.path.join(G, "radios2022_goya.geojson")).to_crs(22185)[["cod", "geometry"]]
@@ -57,9 +61,8 @@ w = T["electores 2023"]
 y = T["Balotaje 2023: UxP %"] if "Balotaje 2023: UxP %" in T else T["Generales 2023: UxP %"]
 cor = pd.Series({c: np.corrcoef(T[c], y)[0, 1] for c in P.columns if c != "poblacion 2022"}).round(2)
 print(T.to_string()); print("\ncorrelacion entre los 9 circuitos con el voto a UxP:\n", cor.to_string())
-os.makedirs(os.path.join(RAIZ, "resultados"), exist_ok=True)
-T.to_csv(os.path.join(RAIZ, "resultados", "goya_circuitos_perfil_voto_2023.csv"))
-cor.to_csv(os.path.join(RAIZ, "resultados", "goya_circuitos_correlaciones_2023.csv"), header=["correlacion con UxP"])
+T.to_csv(os.path.join(RES, "circuitos_perfil_voto_2023.csv"))
+cor.to_csv(os.path.join(RES, "circuitos_correlaciones_2023.csv"), header=["correlacion con UxP"])
 
 # mapa: circuitos coloreados por el voto a UxP (ciudad y departamento)
 C = circ.merge(T.reset_index().rename(columns={"index": "circuito"}), on="circuito")
@@ -77,6 +80,6 @@ for a_, zoom in [(ax[0], False), (ax[1], True)]:
             a_.text(q.x, q.y, f"{r.circuito.lstrip('0')}\n{r[col]:.0f}%", ha="center", fontsize=9, fontweight="bold",
                     path_effects=[pe.withStroke(linewidth=3, foreground="white")])
     a_.set_axis_off()
-ax[0].set_title("Departamento Goya"); ax[1].set_title("Ciudad de Goya (circuitos 12, 12A, 12B y 12C)")
+ax[0].set_title(f"Departamento {M['nombre']}"); ax[1].set_title(f"Ciudad de {M['nombre']}")
 fig.text(0.01, 0.01, "Circuitos: tartagalensis/circuitos_electorales_AR (2025). Votos: DINE, escrutinio provisorio.", fontsize=7, color="#555")
-fig.tight_layout(); fig.savefig(os.path.join(RAIZ, "figuras", "goya_mapa_circuitos_voto_2023.png"), dpi=150)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "mapa_circuitos_voto_2023.png"), dpi=150)
