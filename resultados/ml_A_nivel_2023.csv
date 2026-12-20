@@ -1,0 +1,15 @@
+,importancia_shap_puntos,direccion
+Provincia (conjunto),3.321,
+"Pensiones no contributivas 18-59, 2022 (%)",2.261,+
+"Hogares con NBI, 2001 (%)",1.801,+
+"Ocupados en el sector publico, 2001 (%)",1.432,+
+Cambio del empleo registrado 2010-2022,1.368,-
+"Adultos con secundario completo, 2001 (%)",1.234,-
+Aumento de las PNC 2010-2022 (puntos),1.137,+
+"Tasa de empleo 18-59, 2022 (%)",0.996,-
+"Ocupados registrados / poblacion 18-59, 2022 (%)",0.796,-
+"Ocupados en el agro, 2001 (%)",0.75,-
+Poblacion (log),0.407,-
+"Ocupados no registrados, 2022 (%)",0.372,+
+"Poblacion rural, 2001 (%)",0.342,-
+"Dificultad permanente sin pension, 2010 (%)",0.249,+

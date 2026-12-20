@@ -1,0 +1,14 @@
+,importancia_shap_puntos,direccion
+"Hogares con NBI, 2001 (%)",2.124,+
+"Pensiones no contributivas 18-59, 2022 (%)",0.969,+
+"Ocupados registrados / poblacion 18-59, 2022 (%)",0.912,-
+"Ocupados en el sector publico, 2001 (%)",0.801,+
+"Adultos con secundario completo, 2001 (%)",0.726,-
+"Tasa de empleo 18-59, 2022 (%)",0.594,-
+"Ocupados en el agro, 2001 (%)",0.583,-
+"Dificultad permanente sin pension, 2010 (%)",0.478,+
+Poblacion (log),0.475,+
+Cambio del empleo registrado 2010-2022,0.473,-
+Aumento de las PNC 2010-2022 (puntos),0.39,+
+"Poblacion rural, 2001 (%)",0.383,+
+"Ocupados no registrados, 2022 (%)",0.199,-

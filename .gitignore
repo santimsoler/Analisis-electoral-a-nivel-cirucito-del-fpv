@@ -1,0 +1,4 @@
+data/censo_raw/
+data/elecciones/
+__pycache__/
+.DS_Store

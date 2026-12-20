@@ -1,0 +1,4 @@
+modelo,R2 fuera de muestra (boosting),R2 fuera de muestra (lineal)
+A_nivel_2023,0.8,0.796
+B_nivel_2023_dentro_provincia,0.281,0.367
+C_cambio_2011_2023_dentro_provincia,-0.192,-0.112
